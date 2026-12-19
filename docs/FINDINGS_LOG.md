@@ -165,6 +165,9 @@ After run 7, PhishCheck gained a third step: if the analyst fails twice, a **too
 
 ### Upstream bug report and fix (R1)
 
+**Cross-check (19 Dec 2026, 03:30 WAT):** this bug was already reported as [#1293](https://github.com/openminion/openminion/issues/1293) (18 Dec), with a draft fix in [#1296](https://github.com/openminion/openminion/pull/1296). We didn't file a duplicate. Related existing issues for our other findings: R17 → [#895](https://github.com/openminion/openminion/issues/895), [#719](https://github.com/openminion/openminion/issues/719), [#870](https://github.com/openminion/openminion/issues/870); R7/R8 → [#1130](https://github.com/openminion/openminion/issues/1130), [#1171](https://github.com/openminion/openminion/issues/1171); timeout semantics → [#634](https://github.com/openminion/openminion/issues/634).
+
+
 - Re-checked against current `main` (commit `77f0754b`, version 0.1.27): the bug is still present.
 - Repro without any API key: `docs/upstream/repro_afe_timeout.py` (echo provider). Output before the fix: `dropped: ['afe_user_message', 'structured_timeout_seconds']`, and `timeout_seconds` for the `reflect` request is `None`. After the fix: `timeout_seconds` for `reflect` is `20`.
 - Fix: one entry added to `_COMMON_HINT_KEYS` plus a regression test (`docs/upstream/0001-fix-afe-timeout-hint.patch`). The new test fails 6 of 7 cases without the fix and passes 7 of 7 with it.

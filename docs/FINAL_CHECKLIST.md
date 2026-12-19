@@ -8,21 +8,21 @@
 
 ## 2. GitHub repo `theguynextd0r/phishcheck` (public)
 - [ ] Pushed; README renders; the `examples/run-07-groq-all-four/` links open
-- [ ] Demo video link pasted into README (replacing `TODO: paste the link`) and pushed again
+- [x] Demo video link in README (https://youtu.be/Q9riCLBTen8)
 
 ## 3. Demo video (1-5 min)
 - [ ] Follows `docs/DEMO_SCRIPT.md`; **no API key visible**
 - [ ] Uploaded (YouTube Unlisted or Drive "anyone with link"); the link opens in a private/incognito window
 
 ## 4. OpenMinion bonus
-- [ ] Searched existing issues for "structured_timeout_seconds" / "auto_fact_extraction timeout": none found
-- [ ] Issue opened from `docs/upstream/ISSUE_afe_timeout.md` (replace the repro link if needed)
-- [ ] Fix PR opened against **`dev`** from your fork, with the patch from `docs/upstream/0001-fix-afe-timeout-hint.patch` and the body from `docs/upstream/PR_afe_timeout.md` (fill in `#<ISSUE_NUMBER>`)
+- [x] Searched existing issues: #1293, #895, #719, #1130, #1171 cover our main findings
+- [x] No duplicate issue filed (see #1293)
+- [x] Bonus: not claimed. The bug was already reported upstream as #1293; cross-references are in the docs
 
 ## 5. Hackathon PR
 - [ ] Repo confirmed on Discord (expected: `cortensor/community-projects`)
-- [ ] Folder `tools/phishcheck/` added from branch `dev-theguynextd0r`, PR opened with the body from `docs/SUBMISSION.md` part B
-- [ ] All `VIDEO_LINK` / `ISSUE_LINK` / `FIX_PR_LINK` placeholders replaced
+- [ ] Folder `apps/phishcheck/` added from branch `dev-theguynextd0r`, PR opened with the body from `docs/SUBMISSION.md` part B
+- [ ] All `VIDEO_LINK` / `PR_LINK` placeholders replaced
 
 ## 6. DoraHacks
 - [ ] "Submit Build" on https://dorahacks.io/hackathon/2418 with the text from `docs/SUBMISSION.md` part A

@@ -4,14 +4,16 @@ Feedback for the OpenMinion and Cortensor teams from building PhishCheck on `ope
 
 ## Product feedback, highest impact first
 
-### 1. A runtime refusal shouldn't look like a successful answer (R7, R8, R17)
+We checked each finding against OpenMinion's issue tracker (19 Dec 2026). Where it was already reported, we link it: our runs add independent, real-model evidence (Groq gpt-oss-120b and Gemini on Windows, with telemetry timelines).
+
+### 1. A runtime refusal shouldn't look like a successful answer (R7, R8, R17): confirms [#1130](https://github.com/openminion/openminion/issues/1130), [#1171](https://github.com/openminion/openminion/issues/1171)
 Twice the runtime replaced the model's work with its own message, and the SDK returned it as a normal reply with the turn `completed`:
 - `"[act] closure judgment unavailable; turn marked unverified and stopped..."`
 - `"I could not safely update the task conditions. Please restate the current task..."`
 
 With `output_type` set, the caller sees `AgentOutputValidationError: Invalid JSON`, which blames the model. **Ask:** raise a typed error (e.g. `TurnRefusedError(reason_code=...)`) or set a flag on `AgentRunResult` (`refused=True`, `reason_code="invalid_task_context_update"`), so SDK users can branch on it instead of string-matching.
 
-### 2. Don't discard the model's tool call when `task_update` is missing (R17)
+### 2. Don't discard the model's tool call when `task_update` is missing (R17): confirms [#895](https://github.com/openminion/openminion/issues/895), [#719](https://github.com/openminion/openminion/issues/719), [#870](https://github.com/openminion/openminion/issues/870)
 On the first turn of a task, OpenMinion silently requires the model to embed a `task_update` object (operation `start`, verbatim user quotes, `expected_revision: 0`) inside the tool-call arguments. When gpt-oss-120b left it out or got a quote wrong (about 30% of first turns), `apply_entry_task_context` threw away a correct `scan_email` call and asked the user to restate the task. **Ask:** when `CURRENT TASK` is absent and the update is missing or invalid, synthesise `{operation: start, objective: <user message>}` and keep the tool call. A fresh `session_id` retry is our workaround.
 
 ### 3. Make `output_type` actually reach the model, or document that it doesn't (R12)
@@ -31,8 +33,8 @@ One tool step costs at least 4 model calls: fact extraction (unless disabled), e
 
 **Ask:** `setup` should clear other defaults and print "active: provider / model / connection".
 
-### 7. Bug fixed: the fact-extraction timeout is never applied (R1)
-`brain.auto_fact_extraction.timeout_seconds` is dropped by the phase-hint filter, so the documented 20 s timeout never reaches the request (a 49 s call on Gemini). There's a no-key repro, a one-line fix and a regression test in [docs/upstream/](docs/upstream/).
+### 7. The fact-extraction timeout is never applied (R1): confirms #1293
+`brain.auto_fact_extraction.timeout_seconds` is dropped by the phase-hint filter, so the documented 20 s timeout never reaches the request (a 49 s call on Gemini). We found this independently; it was already reported as [#1293](https://github.com/openminion/openminion/issues/1293), with a draft fix in [#1296](https://github.com/openminion/openminion/pull/1296). Our no-key repro, one-line patch and regression test (6/7 fail before, 7/7 pass after) are in [docs/upstream/](docs/upstream/) as extra evidence for the maintainers.
 
 ### 8. Smaller things
 - Replies are prefixed with `openminion:` in `run.output` (R20), which every parser has to strip.

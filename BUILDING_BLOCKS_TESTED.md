@@ -19,8 +19,8 @@ Every row links to evidence in [docs/FINDINGS_LOG.md](docs/FINDINGS_LOG.md) (R =
 | `subagent(parent, ...)` | reviewer, formatter, direct fallback | ✅ Worked (echo end to end; real formatter run). The reviewer ran on real models in run 6 but hit R17 there |
 | `session_id` | per email, `-r1` on retry | ✅ Worked; a fresh session is the most reliable recovery from R17 |
 | Closure judge (automatic) | — | ✅ Passed **7/7** analyst turns without JSON wording. ❌ Discarded finished answers when it failed (R7: deliberate fail-closed) |
-| Task-context gate (automatic `task_update`) | — | ❌ **Dropped the forced tool call in about 30% of first turns** on gpt-oss-120b (R17) |
-| `brain.auto_fact_extraction` | — | ⚠️ Adds a hidden LLM call per turn (49 s on Gemini). Its `timeout_seconds` **never reaches the request: an upstream bug, fixed** (R1, [docs/upstream](docs/upstream/)) |
+| Task-context gate (automatic `task_update`) | — | ❌ **Dropped the forced tool call in about 30% of first turns** on gpt-oss-120b (R17; known: [#895](https://github.com/openminion/openminion/issues/895), [#719](https://github.com/openminion/openminion/issues/719)) |
+| `brain.auto_fact_extraction` | — | ⚠️ Adds a hidden LLM call per turn (49 s on Gemini). Its `timeout_seconds` **never reaches the request** (R1; already reported as [#1293](https://github.com/openminion/openminion/issues/1293); our repro + patch in [docs/upstream](docs/upstream/)) |
 | Freshness classifier (automatic) | — | ⚠️ An extra LLM call whenever the entry reply is a tool call (R2/R9); can't be turned off |
 | `ProviderError` | Groq 404, Gemini transient errors | ✅ Worked: clean, typed, with the provider request id |
 | `TurnTimeoutError` | Gemini run 1 at 240 s | ✅ Worked (telemetry calls the same event `CancelledError`, R6) |
@@ -44,4 +44,4 @@ Every row links to evidence in [docs/FINDINGS_LOG.md](docs/FINDINGS_LOG.md) (R =
 2. **The task-context gate (R17)** randomly discarded the forced tool call and returned "Please restate the current task" as a normal reply.
 3. **The closure judge discards finished answers on failure (R7)**, and the reason is hidden from telemetry (R16).
 4. **Hidden calls per turn** (fact extraction, freshness, judge): at least 4 model calls for one tool step, painful on slow providers (R2/R9).
-5. **The fact-extraction timeout is never applied** (R1): a real bug, with a repro and fix in [docs/upstream](docs/upstream/).
+5. **The fact-extraction timeout is never applied** (R1): independently confirms [#1293](https://github.com/openminion/openminion/issues/1293); repro + patch in [docs/upstream](docs/upstream/).

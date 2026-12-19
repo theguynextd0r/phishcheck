@@ -1,3 +1,5 @@
+> **Not filed:** this bug was already reported upstream as [#1293](https://github.com/openminion/openminion/issues/1293) (draft fix [#1296](https://github.com/openminion/openminion/pull/1296)). This draft is kept as independent evidence; the repro and patch here can be offered as a comment on #1293.
+
 # GitHub issue: paste into https://github.com/OpenMinion/openminion/issues/new
 
 **Title:** `brain.auto_fact_extraction.timeout_seconds` never reaches the request: `structured_timeout_seconds` is dropped by the phase-hint filter

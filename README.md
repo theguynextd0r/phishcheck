@@ -8,12 +8,12 @@ Staff forward "is this email real?" questions to IT every day. PhishCheck takes 
 
 | | |
 |---|---|
-| **Demo video** | TODO: paste the link |
+| **Demo video** | [https://youtu.be/Q9riCLBTen8](https://youtu.be/Q9riCLBTen8) (1:48, real run on Groq, AI-voice narration) |
 | **Real model runs** | [`examples/run-07-groq-all-four/`](examples/run-07-groq-all-four/): 4 of 4 correct verdicts on Groq `openai/gpt-oss-120b` |
 | **Building Blocks Tested** | [BUILDING_BLOCKS_TESTED.md](BUILDING_BLOCKS_TESTED.md) |
 | **What We Learned** | [WHAT_WE_LEARNED.md](WHAT_WE_LEARNED.md) |
 | **Every finding, with telemetry** | [docs/FINDINGS_LOG.md](docs/FINDINGS_LOG.md): 20+ entries from 7 real runs |
-| **OpenMinion bug + fix** | [docs/upstream/](docs/upstream/): no-key repro, regression test, patch |
+| **Upstream cross-check** | Every major finding is matched to existing OpenMinion issues ([#1293](https://github.com/openminion/openminion/issues/1293), [#895](https://github.com/openminion/openminion/issues/895), [#719](https://github.com/openminion/openminion/issues/719), [#1130](https://github.com/openminion/openminion/issues/1130), [#1171](https://github.com/openminion/openminion/issues/1171)); our independent no-key repro + patch for #1293 is in [docs/upstream/](docs/upstream/) |
 
 ## Results on a real model
 

@@ -6,3 +6,6 @@ __pycache__/
 reports/
 .env
 *.key
+
+# demo video working files (not part of the repo)
+video/
